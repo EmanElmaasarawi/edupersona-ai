@@ -20,7 +20,7 @@ npm install
 cp .env.example .env             # Windows: copy .env.example .env
 npm run dev
 ```
-افتحي http://localhost:5173
+open -- http://localhost:5173
 
 ## تفعيل (Groq)
 في `backend/.env`:
@@ -29,5 +29,3 @@ LLM_PROVIDER=groq
 GROQ_API_KEY=مفتاحك
 ```
 
-- محتوى درس دورة الماء تجريبي، استبدليه بمحتواكم ومصادره الحقيقية.
-- الجلسات في الذاكرة (قاعدة البيانات TBD) وتُمسح عند إعادة تشغيل الخادم.
