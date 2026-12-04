@@ -1,0 +1,23 @@
+"""واجهات (Ports) تعتمد عليها طبقة التطبيق بدون معرفة بـ Groq أو ChromaDB."""
+from typing import Protocol
+
+from domain.entities import Chunk, Lesson, Session, Turn
+
+
+class LessonRepository(Protocol):
+    def get(self, lesson_id: str) -> Lesson | None: ...
+    def list_all(self) -> list[Lesson]: ...
+
+
+class SessionRepository(Protocol):
+    def save(self, session: Session) -> None: ...
+    def get(self, session_id: str) -> Session | None: ...
+
+
+class Retriever(Protocol):
+    def retrieve(self, lesson: Lesson, query: str, section_id: str, top_k: int) -> list[Chunk]: ...
+
+
+class LLMClient(Protocol):
+    def rewrite(self, question: str, history: list[Turn]) -> str: ...
+    def generate(self, question: str, chunks: list[Chunk], history: list[Turn]) -> str: ...
